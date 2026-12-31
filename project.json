@@ -1,0 +1,190 @@
+{
+  "name": "cscript_tool",
+  "title": "CScript (TSS) script decompiler and compiler (Tales of Hearts, Symphonia: Dawn of the New World, Graces, Narikiri Dungeon X, Vesperia)",
+  "platform": "pc-x64",
+  "tests": {
+    "prebuild": [
+      [
+        "cargo",
+        "build",
+        "--release"
+      ]
+    ],
+    "requires": {
+      "tools": [
+        "cargo"
+      ]
+    },
+    "jobs": [
+      {
+        "name": "cli",
+        "cmd": [
+          "{py}",
+          "tests/cli.py",
+          "{root}/target/release/cscript_tool.exe"
+        ],
+        "requires": {
+          "tools": [
+            "cargo"
+          ]
+        }
+      },
+      {
+        "name": "exact_hearts",
+        "cmd": [
+          "{root}/target/release/cscript_tool.exe",
+          "--verify",
+          "{dump:roms}/hearts"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/hearts"
+          ]
+        }
+      },
+      {
+        "name": "exact_ndx",
+        "cmd": [
+          "{root}/target/release/cscript_tool.exe",
+          "--verify",
+          "{dump:roms}/ndx"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/ndx"
+          ]
+        }
+      },
+      {
+        "name": "exact_dawn_wii",
+        "cmd": [
+          "{root}/target/release/cscript_tool.exe",
+          "--verify",
+          "{dump:roms}/dawn_wii"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/dawn_wii"
+          ]
+        }
+      },
+      {
+        "name": "exact_dawn_ps3",
+        "cmd": [
+          "{root}/target/release/cscript_tool.exe",
+          "--verify",
+          "{dump:roms}/dawn_ps3"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/dawn_ps3"
+          ]
+        }
+      },
+      {
+        "name": "exact_graces_wii",
+        "cmd": [
+          "{root}/target/release/cscript_tool.exe",
+          "--verify",
+          "{dump:roms}/graces_wii"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/graces_wii"
+          ]
+        }
+      },
+      {
+        "name": "exact_graces_ps3",
+        "cmd": [
+          "{root}/target/release/cscript_tool.exe",
+          "--verify",
+          "{dump:roms}/graces_ps3"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/graces_ps3"
+          ]
+        }
+      },
+      {
+        "name": "exact_graces_ps3_demo",
+        "cmd": [
+          "{root}/target/release/cscript_tool.exe",
+          "--verify",
+          "{dump:roms}/graces_ps3_demo"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/graces_ps3_demo"
+          ]
+        }
+      },
+      {
+        "name": "exact_vesperia_ps3_demo",
+        "cmd": [
+          "{root}/target/release/cscript_tool.exe",
+          "--verify",
+          "{dump:roms}/vesperia_ps3_demo"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/vesperia_ps3_demo"
+          ]
+        }
+      },
+      {
+        "name": "exact_graces_pc",
+        "cmd": [
+          "{root}/target/release/cscript_tool.exe",
+          "--verify",
+          "{dump:roms}/graces_pc"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/graces_pc"
+          ]
+        }
+      },
+      {
+        "name": "exact_vesperia_360",
+        "cmd": [
+          "{root}/target/release/cscript_tool.exe",
+          "--verify",
+          "{dump:roms}/vesperia_360"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/vesperia_360"
+          ]
+        }
+      },
+      {
+        "name": "exact_vesperia_ps3",
+        "cmd": [
+          "{root}/target/release/cscript_tool.exe",
+          "--verify",
+          "{dump:roms}/vesperia_ps3"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/vesperia_ps3"
+          ]
+        }
+      },
+      {
+        "name": "exact_vesperia_pc",
+        "cmd": [
+          "{root}/target/release/cscript_tool.exe",
+          "--verify",
+          "{dump:roms}/vesperia_pc"
+        ],
+        "requires": {
+          "files": [
+            "{dump:roms}/vesperia_pc"
+          ]
+        }
+      }
+    ]
+  }
+}
